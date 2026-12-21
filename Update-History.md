@@ -1,0 +1,311 @@
+What changed in each version of M365GUI, newest first. In the program: **Help > What's new**.
+
+## 0.29 - 12-17-2026
+
+**A WARNING WHEN M365GUI, THE CLI OR NODE.JS RUNS FROM A FOLDER OTHERS CAN CHANGE.**
+
+- Windows: a moment after M365GUI starts, it checks whether other people who sign in to the computer (Everyone, Authenticated Users, Users, Domain Users...) can change the folder M365GUI, the m365 CLI or Node.js runs from - for example C:\\M365GUI, which every signed-in user can change. Anyone who can could swap in their own program, which would then run with your Microsoft 365 administrator sign-in. M365GUI only reads the permissions; it never changes them.
+- The window names the folder and the group. How to fix... shows two ways: install it in Program Files (Setup.exe; the CLI in npm's default folder; Node.js with its installer), or secure the folder with five icacls commands (Copy the commands button; Command Prompt as administrator).
+- Remind me next time; Don't warn me about these folders (a different folder still warns); Help &gt; Warn at startup about folders other people can change (off / on for good); Help &gt; Check for folders other people can change... (any time). The browser version shows a banner.
+- README: on Windows the Setup.exe install is recommended, with a section on why.
+- The check (folder\_safety.py) is the same file GAMGUI 3.13 uses.
+- Tests: tests\\test\_v029\_folder\_safety.py (real permissions on a test folder) and tests\\test\_v029\_folder\_warning.py.
+
+## 0.28 - 12-14-2026
+
+**MAINTENANCE RELEASE.**
+
+- No change to what the program does. Version bump so the project notes (NOTES.md session log) are published too.
+
+## 0.27 - 12-10-2026
+
+**UPDATER SECURITY FIX.**
+
+- SECURITY: when the installed (Program Files) copy updated itself, its updater ran as administrator and then reopened M365GUI - preferring a portable copy in C:\\M365GUI if one was there. Any signed-in user can create that folder or put files in it, so a planted M365GUI.exe would have run as administrator. updatem365gui.ps1 1.3 starts only the installed copy from an administrator run and writes its log to %LOCALAPPDATA%\\M365GUI\\Logs (not C:\\M365GUI\\Logs). Each update runs the updater of the copy being replaced, so this protects the updates after 0.27.
+- Tests: tests\\test\_v027\_updater\_admin.py.
+
+## 0.26 - 12-07-2026
+
+**CLI 12.1: A MISSING SIGN-IN PART IS NAMED, WITH THE FIX.**
+
+- CLI 12.1 keeps its sign-in in Windows' protected storage through an optional npm package. When its install step is blocked (AppLocker script rules when npm ran without administrator rights), npm leaves it out without an error and every command fails with "Your login has expired ... Cannot find package '@azure/msal-node-extensions'" - signing in again cannot fix that. The top bar and a failed task now say what is wrong and how to fix it (reinstall the CLI from a Command Prompt run as administrator), and Set up the CLI is not offered for it.
+- Owners of a flow / Run history of a flow: the CLI's 'Invalid UUID' error on some real flow ids is fixed in CLI 12.1.0; the task texts say so.
+- Checked against CLI 12.1.0: every task's options match the CLI's own documentation; every read-only task that needs no typed value was run live and worked.
+- Tests: tests\\test\_v026\_cli\_part\_missing.py.
+
+## 0.25 - 11-18-2026
+
+**SECURITY: CREATE USER'S PASSWORD NO LONGER IN THE LOG.**
+
+- Create user: the CLI prints the new account with its password added ('password': ..., also when you typed it). M365GUI showed that in the window - and wrote it to the session log file in Logs\\. The log now shows \*\*\*\*\*\*\*\* for a password in a command's output too (JSON and text), as it already did for the password in the command itself. Found in a live run of the tasks that change things. Delete older session logs that hold an initial password (Logs\\M365GUI\_&lt;date&gt;\_&lt;time&gt;.log, after a Create user run).
+- Live run on CLI 12.0.0 (throwaway user, group and Team, all deleted): every user, group and Team task that changes things worked as built - except 'Archive a Team and make its files read-only', which Microsoft refuses on a new Team ('the team's site url is not available'), as its description says; 'Archive a Team' works.
+- Tests: tests\\test\_v025\_output\_passwords.py.
+
+## 0.24 - 11-16-2026
+
+**CREATE USER: RANDOM PASSWORD, CHANGE AT FIRST SIGN-IN A CHOICE.**
+
+- Create user: leave the password blank for a random one, shown once in its own window (desktop and browser) and never saved in a log - as Reset password since 0.23. New box 'Require a password change at first sign-in', Yes / No, default No. Before, a password had to be typed and the change was never required.
+- SharePoint: Retention labels available on a site, Web parts available on a site (read-only, run live first). 249 tasks.
+- Tests: tests\\test\_v024\_create\_user.py.
+
+## 0.23 - 11-16-2026
+
+**UPDATES WORK ON LOCKED-DOWN PCs; RESET PASSWORD CHOICES; 12 READS.**
+
+- updatem365gui.ps1 1.2: works in PowerShell's Constrained Language Mode - the mode a portable copy's updater runs in on PCs with AppLocker / WDAC script rules. Before, it stopped on its first line there ('Cannot set property') without writing a log, so Check for updates and 'Install updates automatically' could not update a portable copy on such a PC. In Full Language nothing changes. The update log now names the PowerShell language mode.
+- Power Platform: Solution publishers in an environment, AI Builder models in an environment.
+- Service health and security: Microsoft Search connectors, Custom attributes apps add to accounts (directory extensions).
+- OneDrive: A user's OneNote notebooks.
+- SharePoint: Columns of a content type in a list, Default column values in a library, Retention label of a list, Site design tasks waiting to run, SharePoint Embedded container types, Knowledge hub site, SharePoint Premium content centers.
+- Each task was run live before it was added. 247 tasks.
+- Reset password: 'Require a password change at next sign-in' is now a Yes/No box, default No (before, the change was always required - wrong for accounts whose users may not change their own password, e.g. students). Leave the password blank for a random one, shown once in its own window and never saved in a log (desktop and browser). A CSV run still needs a password in every row.
+- Tests: tests\\test\_v023\_more\_reads.py, tests\\test\_v023\_updater\_clm.py.
+
+## 0.22 - 11-13-2026
+
+**NINE MORE READ-ONLY TASKS.**
+
+- Roles and admin units: Admin role permissions (which are privileged).
+- SharePoint: Columns in a list, Folders in a library, Webhooks on a list, Event receivers on a site or list, A site's property bag, Custom actions on a site, Apps installed on a site, Site designs applied to a site.
+- Each one was run live before it was added. 235 tasks.
+- Tests: tests\\test\_v022\_more\_reads.py.
+
+## 0.21 - 11-13-2026
+
+**EIGHT MORE READ-ONLY TASKS.**
+
+- Service health and security: Retention events.
+- Outlook: A user's calendar groups.
+- SharePoint: Subsites of a site, Features turned on for a site, A list's details (items, versions), Views of a list, Content types in a list, Languages a site can use.
+- Each one was run live before it was added. 226 tasks.
+- Tests: tests\\test\_v021\_more\_reads.py.
+
+## 0.20 - 11-13-2026
+
+**SEVEN MORE READ-ONLY TASKS.**
+
+- Service health and security: An app registration's details, Roles an app registration defines (app roles), An enterprise app's details.
+- SharePoint: Terms in a term set, Office 365 CDN policies.
+- Power Platform: Solutions in an environment, Dataverse tables in an environment.
+- Each one was run live before it was added. 218 tasks.
+- Tests: tests\\test\_v020\_more\_reads.py.
+
+## 0.19 - 11-11-2026
+
+**INSTALL UPDATES AUTOMATICALLY; 15 MORE READ-ONLY TASKS; A COMMAND YOUR CLI DOES NOT HAVE.**
+
+- FIX: when the installed CLI does not have a task's command, it prints its whole help screen and still reports success - M365GUI showed that as the result, and Save results wrote the help screen into the file. Now M365GUI says which command the CLI does not have and to update the CLI (Settings &gt; Set up the CLI); no file is saved. Browser version too.
+- New in Service health and security: AI agent blueprints and AI agent blueprint principals (Entra Agent ID) - new in CLI 12.0; read-only, run live.
+- CLI 12.0.0, run live: Who holds admin roles, the Conditional Access review, the Team settings review and the flows and apps review and Files shared by link all worked.
+- 15 more read-only tasks, each run live first: SharePoint - Term store groups, Term sets in a term group, Site designs, Site scripts, Custom themes, Are SharePoint's default themes hidden?, Office 365 CDN on or off, Office 365 CDN origins, Tenant app catalog address, Organization assets libraries, Brand center settings; Roles and admin units - What an admin role can do (its permissions, one per line); Service health and security - Group setting templates, Multi-tenant organization, Retention event types. 211 tasks.
+- Invite a guest: a note on 'Guest invitations not allowed for your company' (the organization's External collaboration settings).
+- Run live on throwaway objects (deleted after): Rename a connection (and back), Give someone an admin role (a read-only role on a throwaway user) - both worked.
+- New: Help &gt; Install updates automatically (no question). Off by default. When on, an update the startup check finds is installed without asking: M365GUI closes, updates and reopens by itself (Windows portable copy: the updater runs hidden). It still asks for the installed (Setup.exe) copy, a .deb / .rpm, a source copy, or while a command runs. If an automatic update does not finish, the old copy reopens, M365GUI says so once and asks before trying that version again. updatem365gui.ps1 1.1: with -Launch it reopens M365GUI even when the update fails.
+- Tests: tests\\test\_v019\_unknown\_command.py, tests\\test\_v019\_more\_reads.py, tests\\test\_v019\_silent\_update.py.
+
+## 0.18 - 11-10-2026
+
+**UPDATE THE CLI WHERE IT IS (NODE.JS THROUGH NVM).**
+
+- FIX: Settings &gt; Set up the CLI &gt; Install / Update the CLI now updates the CLI M365GUI uses, in the folder it came from ('npm install -g --prefix &lt;that folder&gt;'). With nvm, npm's own global folder is the active Node.js version's folder, so a plain 'npm install -g' added a SECOND copy of the CLI there while the old one stayed first - the update did not seem to work. A first install is unchanged. Browser version too.
+- FIX: npm.exe next to node.exe is found (nvm on Windows has npm.exe and no npm.cmd).
+- CLI 12.0.0 run live (after signing in again): 71 of the 73 read-only tasks that need no typed value worked; Sensitivity labels fails as with 11.11 when a tenant has no labels, and Sign in another account waits for a code. A Teams task given a team name worked.
+- Tests: tests\\test\_v018\_npm\_prefix.py.
+
+## 0.17 - 11-06-2026
+
+**READY FOR CLI FOR MICROSOFT 365 12.0; NODE.JS THROUGH NVM.**
+
+- The CLI's version 12.0.0 (11-04-2026) is what npm and Settings &gt; Set up the CLI install now. Every command and option M365GUI uses was checked against 12.0's own command list: all 231 are still there. The texts M365GUI reads from the CLI are unchanged.
+- After updating to CLI 12, sign in once more: it keeps its sign-in in the computer's own credential store and does not take over the old one. Until then it waits for a sign-in when asked who is signed in (a sign-in page may open in the browser by itself). 'Signed in as' now says 'no answer - the CLI may be waiting for you to sign in again: Settings &gt; Set up the CLI' instead of a long command line.
+- CLI 12 looks a team given by NAME up through Microsoft Teams (Graph permission Team.ReadBasic.All on the CLI's app). README Troubleshooting says what to do if a Teams task fails with an access error.
+- External (guest) users files were shared with: the CLI 11.11 problem that could hide the list is fixed in CLI 12.0 - the task says to update the CLI. Owners / Run history of a flow: CLI 12.0 still refuses some flow ids ('flowName: Invalid UUID') - the texts name both.
+- FIX: Node.js through nvm with no version chosen ('No active Node.js version is configured') showed 'Installed: Node.js ?' and 'Signed in as: (unknown - ...)'. Now 'Node.js is not ready - no version chosen in nvm', and Set up the CLI opens by itself and says what to do (nvm install / nvm use, or install Node.js). Browser version too.
+- Tests: tests\\test\_v017\_nvm\_node.py, tests\\test\_v017\_cli12.py; tests\\test\_v012\_setup.py's stand-in for 'node --version' now has stderr, as a real one does.
+
+## 0.16 - 11-02-2026
+
+**POWER PLATFORM, MORE READ-ONLY CHECKS, LIVE-TESTED CHANGES.**
+
+- New section: Power Platform (you need to be a Power Platform or Global administrator).
+- Power Automate flows and Power Apps review (guided, read-only): every flow and app in every environment - who made it, on or off, last changed, and each flow's trigger and connectors in plain words. Points out flows and apps made by a guest or a deleted account, ones that can send data outside Microsoft 365, flows that call web addresses or start when someone calls theirs, and suspended flows. 'List the flows only' is faster. Saves power-platform.csv. Desktop and browser.
+- Also in Power Platform: environments; tenant settings (plain names such as OnlyAdminsCreateEnvironments); owners and run history of a flow; deleted flows (restorable for 21 days); who can use a Power App; Copilot Studio agents; on-premises data gateways (only those you are a gateway admin of); custom connectors (only those you can use); apps allowed to manage Power Platform. The CLI refuses some real flow ids with 'flowName: Invalid UUID' - the tasks say so.
+- New in SharePoint: content types on a site; apps in the SharePoint app catalog; sites with their own app catalog; extensions and list buttons added for everyone; apps given access to a site (Sites.Selected); home sites; organization news sites.
+- New in Planner: Planner settings for the organization.
+- New in Service health and security: AI agent identities (Entra Agent ID).
+- New in Roles and admin units: Remove a user from an administrative unit (there was only Add). The member list shows a change after about 15 seconds.
+- SECURITY: the session log now masks access tokens ('Bearer &lt;token&gt;' and bare JWTs). 'm365 ... --debug' prints them with every request; before, only passwords were masked.
+- FIX: Create group (microsoft365) was refused without --visibility (the CLI docs say it defaults to Public; the CLI requires it) -&gt; new 'Who can see and join it'.
+- FIX: Restore a deleted Microsoft 365 group also takes the group id (two deleted groups with one name are refused by name).
+- FIX: Lock a site no longer offers NoAdditions - SharePoint Online refuses it ('LockState is invalid. Valid values Unlock, ReadOnly, and NoAccess.') although the CLI docs list it.
+- Outlook tasks on another person's mailbox and the staff hand-off's automatic reply: signed in as yourself the CLI refuses ('only if CLI is authenticated in app-only mode') or Microsoft answers 'Access is denied' - the texts say so and what to do.
+- Archive a Team and make its files read-only: explains Microsoft's 'site url is not available' (new Team).
+- Run live on throwaway accounts, Teams and sites, all OK: create / block / unblock / sign out / delete / restore / permanently delete a user; create a Team, add / delete a channel, archive / unarchive, delete, turn a group into a Team; create a communication / team site, add / remove a site admin, add to a site group, lock / unlock, sharing, restore a site's recycle bin, delete / restore a site; add / remove a user in an administrative unit. Every new read-only task was run live too, except Who can use a Power App (no Power Apps in the test tenant).
+- Tests: tests\\test\_v016\_power\_platform.py, tests\\test\_v016\_web\_power\_platform.py, tests\\test\_v016\_power\_more.py, tests\\test\_v016\_org\_reads.py, tests\\test\_v016\_org\_reads2.py, tests\\test\_v016\_redact\_tokens.py, tests\\test\_v016\_live\_changes.py, tests\\test\_v016\_ascii.py (every source and document file stays plain ASCII; look-alike characters a test needs are written as \\u escapes).
+
+## 0.15 - 11-02-2026
+
+**MOVE ONEDRIVE FILES TO A TEAM OR SHAREPOINT SITE.**
+
+- New guided task in OneDrive: Move a user's OneDrive files to a Team or SharePoint site - the Microsoft version of moving files to a Google Shared Drive. Pick a Team (its Files are a SharePoint library) or type any site and library. Everything in the OneDrive MOVES into a new folder there.
+- Before anything moves: sharing-before.csv records who has access (and at what level) to every item shared on its own - sharing does not carry over to another site - then the file count and size, and one question.
+- Same-name files are renamed, never overwritten; a file left open still moves. Afterwards it counts the files that arrived, saves moved.csv and takes back the temporary site access it added. Desktop and browser.
+- NOT yet run against a real tenant: SharePoint never created the OneDrive for the test account. The task says so - try it on a test account first.
+- Tests: tests\\test\_v015\_move\_to\_site.py.
+- Nine read-only SharePoint tasks: a site's owners, members and visitors; people and groups added to a site; permission levels; version history settings; earlier versions of a file; sharing links on a folder; pages on a site; navigation links on a site; items in a list.
+- Reports (usage): three Office (Microsoft 365 Apps) activation reports - per person, assigned vs activated, and by device type.
+- Tests: tests\\test\_v015\_office\_activations.py.
+- External (guest) users files were shared with: notes that CLI v11.11 can hide the whole list (it shows the people only when SharePoint also sends a count above 0; fixed in CLI 12.0) and points to List guest users.
+- Tests: tests\\test\_v015\_sharepoint\_more.py.
+- FIX: Groups &gt; Remove member from group failed for a group owner who was not also a member (the CLI removes both roles unless told which); it now passes --suppressNotFound and removes the person in whatever role they hold. Found in the first live run of the tasks that change things (throwaway accounts) - every other user, group and Team change task worked as built, including usage location and assign / remove license.
+- Tests: tests\\test\_v015\_live\_changes.py.
+- New guided, read-only task in Teams / M365 Groups: Team settings review. One Team, or every Team when the box is left blank: visibility, archived, owner / member / guest counts, and the guest, member, messaging and fun settings in plain words. Points out a Team with no owner, a public Team, guests, and guests who can create, edit or delete channels. Saves team-settings.csv in Records\\TeamSettings\_... Desktop and browser.
+- SharePoint: API permissions approved for SharePoint and API permission requests waiting for approval (SharePoint admin center &gt; Advanced &gt; API access).
+- Tests: tests\\test\_v015\_team\_settings.py, tests\\test\_v015\_web\_team\_settings.py, tests\\test\_v015\_api\_access.py.
+
+## 0.14 - 10-30-2026
+
+**MORE SHAREPOINT: GROUPS, LISTS, FILES, SHARING.**
+
+- New guided, read-only task in SharePoint: Files shared by link in a folder. Checks every file in one folder (and its subfolders) for sharing links - by default only 'anyone with the link' links - and points out the ones that let anyone edit or never expire. Saves shared-links.csv in Records\\SharedLinks\_... without the link addresses. Desktop and browser.
+- Nine new read-only tasks. In SharePoint: SharePoint groups on a site, Members of a SharePoint group, Lists and libraries on a site, Files in a folder, Every file in a folder (subfolders included), Sharing links on a file (all, or only anyone-with-the-link, specific people or whole-organization links), Who can open a file (sharing details) and Hub sites. In Teams / M365 Groups: Teams apps a person has installed.
+- New guided, read-only task in Security: Conditional Access review. Every policy in plain words (requires / applies to / excludes, by name / apps / only when), policies that are ON first, and notes: no policy that is ON requires MFA for everyone or for Global Administrators on all apps, nothing blocks legacy authentication, and each account or group excluded from MFA / block policies that are ON. Saves conditional-access.csv. Needs Policy.Read.All.
+- Who holds admin roles now also reads whether each person with a role registered an MFA method ('entra user registrationdetails list', 20 people per call) and points out those with none - Global Administrators first. The CSV gets 'MFA registered' and 'MFA methods' columns. Needs AuditLog.Read.All (and Entra ID P1/P2); if it cannot be read, a NOTE says so and the role list still finishes.
+- Who holds admin roles also reads each role holder's last sign-in (Graph signInActivity) and points out people who have not signed in for the days you choose (new box, 90 by default) or never. The CSV gets a 'last sign-in' column (MM-DD-YYYY).
+- Six more read-only tasks in Service health and security: App-only permissions granted to an app (application permissions - the most powerful kind), App registrations made in the organization, Permissions an app registration asks for, Group settings for the organization, Are names hidden in usage reports?, and Pronouns setting.
+- 'Who can open a file' shows JSON: the CLI gives those details only in that form (its text and CSV output are empty), so it has no Save to CSV.
+- A library's 'Forms' folder holds SharePoint's own .aspx pages, so they appear in file lists.
+- Each command was checked with the CLI's --help (v11.11) and run live, read-only, on 10-29-2026.
+- Tests: tests\\test\_v014\_sharepoint\_more.py, tests\\test\_v014\_apps\_settings.py, tests\\test\_v014\_admin\_roles\_mfa.py, tests\\test\_v014\_admin\_roles\_signin.py, tests\\test\_v014\_conditional\_access.py, tests\\test\_v014\_web\_conditional\_access.py, tests\\test\_v014\_shared\_links.py, tests\\test\_v014\_web\_shared\_links.py.
+
+## 0.13 - 10-29-2026
+
+**WHO HOLDS ADMIN ROLES.**
+
+- New guided, read-only task in Roles and admin units: Who holds admin roles. Lists every person and app with a Microsoft Entra admin role, by role (Global Administrators first), and points out what is worth a second look: more than four or fewer than two Global Administrators (people, not apps), an account with 10 or more roles, a blocked account that still holds a role. Saves admin-roles.csv in Records\\AdminRoles\_... . Asks nothing and changes nothing; desktop and browser.
+- Works without Microsoft Entra ID P2: the CLI's 'entra pim role assignment list' needs P2, so it reads Microsoft Graph's roleManagement/directory/ roleAssignments?$expand=principal through 'm365 request' (following every next page - 'm365 request' does not), then the role names. Two hidden built-in roles that the role list leaves out are read one at a time by id. Checked live (read-only) on 10-28-2026: 101 assignments, every role named.
+- Tests: tests\\test\_v013\_admin\_roles.py, tests\\test\_v013\_web\_admin\_roles.py.
+
+## 0.12 - 10-28-2026
+
+**SET UP THE CLI: NODE.JS, THE CLI, ITS APP, SIGN IN.**
+
+- New Settings &gt; Set up the CLI (install / sign in)... (as GAMGUI 2.97's Set up GAM), in order: 1 Node.js - Windows: installed with winget (its window shows Node.js's license to accept, and Windows asks for administrator approval); macOS / Linux: the download page. 2 The CLI - npm install -g @pnp/cli-microsoft365, its output in the window. 3 The CLI's app in your tenant
+- 'm365 setup' (create an app registration, a Global admin consents, or use an existing one; SharePoint and OneDrive need it). 4 Sign in - in the web browser or with a code. Each step shows whether it is done.
+- 'm365 setup', 'm365 login' and winget open their own terminal window (Windows console, macOS Terminal, the Linux desktop's terminal).
+- The window opens by itself only when needed: no CLI, no Node.js, or nobody signed in - and (asked once per session) after a command failed with "Log in to Microsoft 365 first", "appId is required" or an expired sign-in.
+- A new Settings menu also has Locate m365...
+- The browser version (m365\_web) has it too: a Set up the CLI... button at the top. Install the CLI and Sign in with a code run on the server (the code and web address appear in the output box); Node.js, 'm365 setup' and the browser sign-in are shown as commands to paste into a terminal on the server. Opens by itself when something is missing; offered once after a sign-in error.
+- Six new Outlook tasks: a user's calendars, a user's calendar events (optional date range), messages in a user's mail folder, and automatic replies - turn on until turned off, turn on for dates (scheduled, with a time zone), turn off. The three that change something ask first. Options checked against the CLI's own help.
+- Six new read-only tasks (10-28-2026, checked against the CLI's docs and run against a real tenant): Microsoft Entra policies (Security; one type at a time - with no type the CLI also reads roleManagement, which needs Entra ID P2, and the whole command failed), Apps installed in a Team and the Teams app catalog (Teams / M365 Groups), Mailboxes near their size limit and OneDrive storage used for the whole organization (Reports), Organization (tenant) details (Diagnostics). 138 tasks.
+- New Settings &gt; Dark mode (as GAMGUI's): a soft dark gray, remembered for next time. Light mode keeps the computer's own look.
+- Tests: tests\\test\_v012\_setup.py, tests\\test\_v012\_web\_setup.py, tests\\test\_v012\_dark.py, tests\\test\_v012\_outlook.py, tests\\test\_v012\_readonly\_more.py.
+
+## 0.11 - 10-26-2026
+
+**SWITCH BETWEEN ACCOUNTS AND TENANTS (CONNECTIONS).**
+
+- New Connection list at the top of the window, next to "Signed in as" (like GAMGUI's Section dropdown). The CLI keeps a saved connection for every account it was signed in with; choosing one here makes it the active one, so every command after that runs as that account, in its tenant. It cannot be switched while a task or guided workflow is running (its next commands would run as another account).
+- After a switch, sign-in or sign-out, "Signed in as" and the list are read again, and the Pick... group list is loaded fresh (it belonged to the other tenant).
+- Diagnostics: List saved connections, Switch to another connection, Rename a connection, Remove a saved connection (asks first), Sign in another account (with a code shown in the output, or in this computer's web browser; optional name) and Sign out (asks first). The connection boxes have a Pick... list.
+- The browser version (m365\_web.py) has the same list; it only switches to a connection the CLI itself listed.
+- Tests: tests\\test\_v011\_connections.py, tests\\test\_v011\_web\_connections.py.
+
+## 0.10 - 10-26-2026
+
+**FIXES FROM THE FIRST LIVE RUN AGAINST A REAL TENANT.**
+
+- Every read-only task without typed boxes was run against a real Microsoft 365 tenant (44 tasks): 33 worked at once.
+- Fixed: all 9 usage reports failed ("Invalid option: expected one of json\|csv") - the CLI's report commands only give CSV or JSON. They now show CSV, and can still be saved to a CSV or JSON file.
+- Fixed: 'List Microsoft 365 groups' failed with "Access denied" because it also asked for each group's site address, which Microsoft refuses for a private group you are not a member of. It now lists the groups without it (so does 'Get a Team / Microsoft 365 group's info').
+- Sensitivity labels explains "The resource could not be found" (no labels, or not in your licenses).
+- 'Active users by product (counts)' is now 'Active users per service (counts)': Microsoft Graph dropped the connection for the old report every time, while the service counts report works.
+- After the fixes: 42 of the 44 read-only tasks work on the real tenant (the other: no sensitivity labels there).
+- Tests: tests\\test\_v010\_live.py.
+
+## 0.9 - 10-23-2026
+
+**BROWSER VERSION; PASSWORDS NEVER REACH A FILE.**
+
+- New m365\_web.py: M365GUI in a web browser (like GAMGUI's gam\_web.py), for a computer with no desktop (e.g. Azure Cloud Shell, a server over SSH) or for anyone who prefers a browser. Same tasks, search, Favorites / Recent, "Signed in as", Pick... lists, Save results to (as a download), Run for each CSV row (upload the CSV), and all four guided workflows with their questions; the new password of the compromised-account response opens in its own window, never in the output. Run: python3 m365\_web.py, then open http://127.0.0.1:8080. It listens on this computer only, needs a secret token only its own page knows, accepts JSON only and checks the Host name; the server builds every command itself and refuses a destructive task the page did not confirm.
+- SECURITY FIX: a password typed into Reset password, Create user or Check a password was written to the session log (Logs\\M365GUI\_\*.log) and to the Run for each CSV row record. Both now show \*\*\*\*\*\*\*\* instead; the window still shows what was typed.
+- The Remove ALL guest users workflow moved into m365\_workflows.py so both versions run the same steps (still: type DELETE to go ahead).
+- Tests: tests\\test\_v09\_web.py (a real local server and a stand-in m365), tests\\test\_v09\_redact.py.
+
+## 0.8 - 10-23-2026
+
+**GUIDED STAFF HAND-OFF AND COMPROMISED ACCOUNT RESPONSE.**
+
+- Users &gt; Staff hand-off - someone is leaving: saves a record of their groups and licenses first, asks once, then (only the steps set to Yes) blocks sign-in, signs them out, copies their OneDrive files to their manager while the license still exists, sets an automatic reply, removes them from their groups and removes their licenses. Removing licenses (their mailbox is deleted 30 days later) is No by default. A failed step is reported and the others still run.
+- Security &gt; Compromised account response: blocks sign-in, signs the account out everywhere and sets a new random password (shown once in its own window - never in the output or any log), then saves evidence (recent sign-ins, MFA methods, groups, licenses) and NEXT-STEPS.txt with what to do next in the admin centers.
+- Both keep their records in the Records folder (in the settings folder).
+- Tests: tests\\test\_v08\_workflows.py (also checks every command they run against the CLI's docs).
+
+## 0.7 - 10-23-2026
+
+**118 TASKS (WAS 35) - EVERY ONE CHECKED AGAINST THE CLI'S OWN DOCS.**
+
+- Users: members only, user with manager, a user's groups and licenses, job title / department / office, set or remove a manager, invite a guest, check a password against the policy, MFA registration report, permanently delete from / empty the recycle bin.
+- Groups: all four group types, rename / describe, make a member an owner.
+- Teams / Microsoft 365 groups: list (with site address), groups without owners, info, members and owners, change roles, remove someone, turn a group into a Team, deleted groups and restore; list / create / archive / unarchive / delete Teams, Teams a user is in, channels (list, add, delete, members).
+- SharePoint: team / communication sites, every site with OneDrives, site info, create team or communication site, delete / deleted / restore sites, site collection admins (list, add, remove), lock or read-only, sharing setting, a site's recycle bin and restore, external users, the organization settings. OneDrive: list every OneDrive.
+- New sections: Roles and admin units (admin roles, give a role, administrative units and members); Service health and security (health, issues, message center, security alerts, organization info, enterprise apps and their permission grants, audit log search, retention and sensitivity labels); Outlook (send an email, mailbox settings, rooms, room lists); Planner (a group's plans, a plan's tasks); Reports (usage of Microsoft 365, Teams, OneDrive, mail and SharePoint for 7-180 days).
+- Every task's command and options are checked against the documentation the CLI installs with itself (like GAMGUI's check against gam.exe): the command exists, every option is documented, every required option is given, and every dropdown value is one the docs allow.
+- Tests: tests\\test\_catalog\_docs.py.
+
+## 0.6 - 10-23-2026
+
+**FIND, PICK, SAVE AND REPEAT - THE WAY GAMGUI WORKS.**
+
+- Search box above the task list: type any words from a task's name or description.
+- Favorites and Recent at the top of the list: right-click a task to add it to Favorites; the last 10 tasks you ran are under Recent.
+- "Signed in as" at the top shows which account m365 uses (click it to check again) - and says so when m365 is not signed in or Node.js is missing.
+- Pick... next to user and group boxes: type the start of a name or address and choose from the list.
+- "Save results to" a CSV or JSON file for the 13 tasks that list things (an error is never saved into the file - it shows in the window).
+- Run for each CSV row: runs the open task once per row of a CSV file; each box takes a column or the form's value. Test-run the first rows, Stop after the current row, a record of every row in Logs. A destructive task asks once, with the row count.
+- Save as script: the previewed command as a PowerShell (.ps1) or bash (.sh) script. Any value is passed exactly (in Windows PowerShell 5.1, a value with a double quote is refused - run it with PowerShell 7).
+- Curly quotes and invisible characters pasted into an address or ID box are removed before the command is built (as GAMGUI 2.93); passwords and names keep every character.
+- Fixed: after a run, the boxes of the task were cleared.
+- Fixed: a dropdown started on its first choice instead of its default.
+- Tests: tests\\test\_v06\_\*.py (finding, pickers, saveto, bulk, script, lookalike).
+
+## 0.5 - 10-23-2026
+
+**INSTALLERS FOR WINDOWS, MACOS AND LINUX; UPDATES ITSELF.**
+
+- Every release now has an installer and a portable copy for each system, like GAMGUI: Windows Setup.exe (Program Files, Start Menu and desktop shortcuts, Add/Remove Programs) and zip; macOS .dmg and zip; Linux .deb, .rpm and tar.gz. The SHA-256 of each file is in the release notes.
+- Help &gt; Check for updates now, and a check at startup (can be switched off). M365GUI asks first, then installs only a download whose SHA-256 matches the release notes, and restarts itself. A portable copy keeps its settings and logs.
+- Help &gt; What's new shows the changes - and opens once by itself after an update (can be switched off).
+- An installed copy keeps its settings and logs in a per-user folder (Program Files and /opt are read-only): %LOCALAPPDATA%\\M365GUI, \~/Library/Application Support/M365GUI or \~/.local/share/M365GUI.
+- macOS / Linux: m365 and Node.js are found in their usual folders even when the app is started from Finder or a menu (no Terminal PATH).
+- Tests: tests\\test\_v05\_installers.py.
+
+## 0.4 - 10-22-2026
+
+**ONEDRIVE: COPY A USER'S FILES TO ANOTHER USER; NO SHELL.**
+
+- New OneDrive section:
+- 'Copy a user's OneDrive files to another user' - for a leaver: copies everything into a new folder in the recipient's OneDrive. Nothing is removed from the leaver; same-name files are renamed, never overwritten. Shows the file count and size, asks Yes/No once, then counts the files that arrived and saves a CSV record (Logs\\OneDrive-Copy\_\*.csv). The admin is made site admin of both OneDrives for the run; only the access M365GUI added is removed again (or kept, if chosen). Stop ends it after the current item and still removes the access.
+- 'Find a user's OneDrive address'.
+- SECURITY FIX: commands no longer go through cmd.exe. m365.cmd passed every value to cmd.exe, which treated '&amp;' (and \| &lt; &gt; ^) as the start of ANOTHER command - a value 'a&amp;echo.x' ran 'echo.x' (checked live 10-22-2026). A display name, group or file/folder name with '&amp;' could run something on the admin's PC. M365GUI now starts node with the CLI's own script directly. On an install where that script is not found it still uses m365.cmd but refuses such values.
+- No console window flashes up for each command, and a question from the CLI can no longer leave a task hanging (commands get an empty input).
+- Tests: tests\\test\_onedrive\_transfer.py (fake m365, 31 checks), tests\\test\_invocation.py.
+
+## 0.3 - 08-07-2026
+
+**DEPLOY FIX: the build no longer ships the Tcl encoding files (\_internal\\\_tcl\_data\\encoding\\\*.enc). Endpoint security (e.g. CrowdStrike) blocks the .enc extension - it looks like ransomware output - so copying the app to other machines failed with "permission denied" for every account. Tcl 9 keeps these encodings inside the DLL and falls back to them, so extract\_tcl.py now removes the loose .enc files. Verified 0 .enc shipped and the app runs normally.**
+
+
+## 0.2 - 08-07-2026
+
+**Expanded catalog to 33 tasks across 7 categories, all verified against CLI for Microsoft 365 v11 with "m365 &lt;command&gt; --help":**
+
+- Users: list, list guests, get, create, reset password, rename, set usage location, block/unblock sign-in, delete, list deleted (recycle bin), restore deleted, and a guided "Remove ALL guest users" workflow (list -&gt; type DELETE -&gt; remove each).
+- Groups: list, list by type, get info, create, list members, add/remove member, delete.
+- Licenses: view all tenant SKUs, list users with a specific license, assign, remove.
+- Teams/SharePoint/Security/Diagnostics tasks. Fixes: runner now launches m365.cmd via cmd.exe and m365.ps1 (nvm) via PowerShell; template engine's optional \[--flag\] segments no longer collide with JMESPath \[...\] in --query; nonzero exits show a "re-run with --debug" tip (m365 often reports "Error: \[object Object\]").
+
+## 0.1 - 08-07-2026
+
+**Initial prototype. GUI front-end for the CLI for Microsoft 365 built on the same engine as GAMGUI; representative task set across Users, Groups, Licenses, Teams, SharePoint, Security, Diagnostics.**
