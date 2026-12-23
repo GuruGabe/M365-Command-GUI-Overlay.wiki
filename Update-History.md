@@ -1,5 +1,13 @@
 What changed in each version of M365GUI, newest first. In the program: **Help > What's new**.
 
+## 0.30 - 12-21-2026
+
+**HELP &gt; MANUAL.**
+
+- The Help menu starts with Manual and Manual as PDF (Gabe). Manual opens the instruction manual (the program's GitHub wiki) in the web browser; Manual as PDF opens the same text as one PDF, for printing or reading offline. When no browser can be started, the address is shown instead.
+- The browser version has a Manual link at the top.
+- Test: tests/test\_v030\_help\_manual.py.
+
 ## 0.29 - 12-17-2026
 
 **A WARNING WHEN M365GUI, THE CLI OR NODE.JS RUNS FROM A FOLDER OTHERS CAN CHANGE.**

@@ -5,8 +5,8 @@ CLI.
 
 1. Open the [latest release](https://github.com/GuruGabe/M365-Command-GUI-Overlay/releases/latest).
 2. Under **Assets**, download the file for your computer:
-   - Windows: `M365GUI-0.29-Setup.exe`
-   - macOS: `M365GUI-0.29.dmg`
+   - Windows: `M365GUI-0.30-Setup.exe`
+   - macOS: `M365GUI-0.30.dmg`
    - Linux: the `.deb` or `.rpm` file
 3. Run it, then start M365GUI from the Start menu, Applications or your application menu.
 

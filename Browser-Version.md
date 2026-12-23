@@ -33,6 +33,7 @@ To update it later, run `git pull` in that folder and start it again.
 - For **Run for each CSV row...** you upload the CSV.
 - **Set up the CLI...** installs the CLI and signs in with a code on the server. The steps that ask
   questions are shown as commands to paste into a terminal there.
+- The **Manual** link at the top opens this manual (the desktop program has **Help > Manual**).
 
 ## Security
 

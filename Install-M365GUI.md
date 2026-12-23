@@ -3,10 +3,10 @@ needed for any of them.
 
 | System | Installer | Portable copy (nothing is installed) |
 |---|---|---|
-| Windows | `M365GUI-0.29-Setup.exe` (recommended) | `M365GUI-0.29-Windows.zip` |
-| macOS | `M365GUI-0.29.dmg` | `M365GUI-0.29-macOS.zip` |
-| Linux, Debian / Ubuntu | `m365gui_0.29_amd64.deb` | `M365GUI-0.29-Linux.tar.gz` |
-| Linux, Fedora / RHEL | `m365gui-0.29-1.x86_64.rpm` | `M365GUI-0.29-Linux.tar.gz` |
+| Windows | `M365GUI-0.30-Setup.exe` (recommended) | `M365GUI-0.30-Windows.zip` |
+| macOS | `M365GUI-0.30.dmg` | `M365GUI-0.30-macOS.zip` |
+| Linux, Debian / Ubuntu | `m365gui_0.30_amd64.deb` | `M365GUI-0.30-Linux.tar.gz` |
+| Linux, Fedora / RHEL | `m365gui-0.30-1.x86_64.rpm` | `M365GUI-0.30-Linux.tar.gz` |
 
 ## Check the download
 
@@ -16,18 +16,18 @@ was published.
 Windows (PowerShell):
 
 ```
-Get-FileHash .\M365GUI-0.29-Setup.exe -Algorithm SHA256
+Get-FileHash .\M365GUI-0.30-Setup.exe -Algorithm SHA256
 ```
 
 macOS and Linux:
 
 ```
-shasum -a 256 M365GUI-0.29.dmg
+shasum -a 256 M365GUI-0.30.dmg
 ```
 
 ## Windows
 
-1. Run `M365GUI-0.29-Setup.exe`. It needs administrator rights.
+1. Run `M365GUI-0.30-Setup.exe`. It needs administrator rights.
 2. If Windows shows *Windows protected your PC*, click **More info**, then **Run anyway**. M365GUI
    is free and is not code-signed, so Windows does not recognize it.
 3. Follow the installer. M365GUI goes into `C:\Program Files\M365GUI`, with shortcuts in the Start
@@ -53,7 +53,7 @@ would run with your rights the next time you open it. Nothing would look differe
 
 ### The portable copy
 
-Unzip `M365GUI-0.29-Windows.zip` and keep the whole `M365GUI` folder together: `M365GUI.exe`
+Unzip `M365GUI-0.30-Windows.zip` and keep the whole `M365GUI` folder together: `M365GUI.exe`
 needs the `_internal` folder next to it. Put it in a folder only you can change, such as
 `C:\Users\<you>\M365GUI`, or on a USB drive you keep. Do not put it at the top of `C:` or on a
 shared network folder.
@@ -89,14 +89,14 @@ Only do this for a copy downloaded from this project's Releases page.
 ## Linux
 
 ```
-sudo apt install ./m365gui_0.29_amd64.deb
+sudo apt install ./m365gui_0.30_amd64.deb
 ```
 
 ```
-sudo dnf install ./m365gui-0.29-1.x86_64.rpm
+sudo dnf install ./m365gui-0.30-1.x86_64.rpm
 ```
 
-Either one installs to `/opt/M365GUI` and adds the `m365gui` command. For the portable copy, unpack `M365GUI-0.29-Linux.tar.gz`
+Either one installs to `/opt/M365GUI` and adds the `m365gui` command. For the portable copy, unpack `M365GUI-0.30-Linux.tar.gz`
 and run `M365GUI` inside the folder.
 
 ## Running from the source code

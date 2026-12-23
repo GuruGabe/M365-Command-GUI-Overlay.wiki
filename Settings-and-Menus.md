@@ -10,6 +10,8 @@
 
 | Item | What it does |
 |---|---|
+| **Manual** | This manual, in the web browser |
+| **Manual as PDF** | The same manual as one PDF, for printing or reading offline |
 | **Check for updates now** | Look for a newer M365GUI |
 | **Check for updates at startup** | Turn the startup check off or on |
 | **Install updates automatically (no question)** | Update without asking, where no administrator approval is needed |

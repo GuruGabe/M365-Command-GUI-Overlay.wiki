@@ -3,7 +3,7 @@ M365GUI is a free, point-and-click window for the
 administrators use to manage Microsoft 365 and Microsoft Entra ID. You pick a task, fill in a few
 boxes and click **Run**. M365GUI writes the command, shows it to you, runs it and displays the result.
 
-This manual describes **M365GUI 0.29**: 249 tasks in 14 sections.
+This manual describes **M365GUI 0.30**: 249 tasks in 14 sections.
 
 **[Download this manual as a PDF](https://github.com/GuruGabe/M365-Command-GUI-Overlay/wiki/M365GUI-Manual.pdf)** - **[Download M365GUI](https://github.com/GuruGabe/M365-Command-GUI-Overlay/releases/latest)**
 

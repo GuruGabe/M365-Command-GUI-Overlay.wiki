@@ -1,4 +1,4 @@
-The pages in this part describe every task in M365GUI 0.29: 249 tasks in 14 sections.
+The pages in this part describe every task in M365GUI 0.30: 249 tasks in 14 sections.
 They are made from the program itself, so they match the version you are reading about.
 
 ## How to read a task

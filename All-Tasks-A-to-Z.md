@@ -1,4 +1,4 @@
-Every task in M365GUI 0.29, in alphabetical order, with the section it is in. In the program, type part of the name in the **Search** box instead.
+Every task in M365GUI 0.30, in alphabetical order, with the section it is in. In the program, type part of the name in the **Search** box instead.
 
 
 ## A
